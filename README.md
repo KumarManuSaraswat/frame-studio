@@ -2,25 +2,33 @@
 
 **From first idea to final release.**
 
-[Open FRAME](https://frame-studio-delta.vercel.app) · [Idea Machine](https://frame-studio-delta.vercel.app/#idea-machine) · [86-second demo](https://github.com/KumarManuSaraswat/frame-studio/raw/refs/heads/main/docs/FRAME-walkthrough.mp4) · [Mobile preview](docs/phone.jpg) · [Walkthrough script](docs/walkthrough.md)
+[Open FRAME](https://frame-studio-delta.vercel.app) · [Try Gemini](https://frame-studio-delta.vercel.app/#idea-machine) · [Walkthrough (1:51, MP4)](https://raw.githubusercontent.com/KumarManuSaraswat/frame-studio/main/docs/FRAME-walkthrough.mp4) · [Chapter guide](docs/walkthrough.md) · [Mobile preview](docs/phone.jpg)
 
-FRAME is a local-first workspace for film and music releases. A producer can turn a rough concept into YouTube copy, choose a title and carry that work into a release without retyping it. Built for a UI/UX-focused creative development internship challenge, extending the Idea Machine brief with release tracking.
+FRAME helps film and music producers turn a rough concept into YouTube copy and carry it into a release plan without retyping it. **Gemini is live in the [Idea Machine](https://frame-studio-delta.vercel.app/#idea-machine).** Enter a concept and choose **Generate copy** to get three titles, a description and hashtags. The hosted app uses a server-side key, so visitors can try it without their own.
+
+## [Watch the walkthrough](https://raw.githubusercontent.com/KumarManuSaraswat/frame-studio/main/docs/FRAME-walkthrough.mp4)
+
+Both projects use live Gemini responses from the deployed app. The recording includes on-screen captions and shortens the generation waits.
+
+| Start | Project | What to watch for |
+| --- | --- | --- |
+| 0:00 | *The Borrowed Bell* · Desktop | Generate and edit a short film’s copy, save the idea, schedule the film and resolve a missing checklist item before publishing. |
+| 1:03 | *Midnight Ferry* · Mobile (390px) | Generate fresh copy for a song, choose a title, schedule the release, finish the checklist and reopen the published song in Archive. |
 
 ![FRAME studio overview with Afterlight and its preparation checklist](docs/overview.jpg)
 
 ## Try the workflow
 
-1. Open **Idea Machine**. Enter a brief or choose **Try example**. Select a content type and up to three tones. **Generate copy** sends the brief to Gemini.
-2. Without a key, choose **Open sample**. The labeled *Dead Air* example is prewritten. A failed API request never generates substitute results.
-3. Choose and edit one of three titles, revise the description, add or remove hashtags and copy individual sections or the full set. **Save idea** keeps the alternatives for later.
-4. **Create release** transfers the selected copy, content type, concept, tone and genre. Choose a cover, date and platforms. Check off tasks and save. **Releases → New release** also works without an idea.
-5. Search and filter by status, date or type. Mark a release **Published** to move it into **Archive**. This records a date in FRAME and never posts to another platform.
+1. Open **Idea Machine**. Enter a brief or choose **Try example**. Select a content type and up to three tones. Choose **Generate copy**.
+2. Compare the titles, revise the description and adjust the hashtags. Copy individual sections or the full set. **Save idea** keeps the alternatives for later.
+3. Choose **Create release** to bring the selected copy and original brief into the editor. Pick a cover, date and platforms. Set the status to **Scheduled**, check off completed tasks and save.
+4. Find the release by title or status. Finish the checklist and mark the release **Published** to move it into **Archive**. FRAME records the date and leaves posting to each platform to you.
 
-![Editable sample in the Idea Machine](docs/idea-machine.jpg)
+![The Idea Machine showing a short film brief alongside Gemini’s three titles, description and hashtags for The Borrowed Bell](docs/idea-machine.jpg)
 
 ## Local development
 
-Use Node.js 24 and npm. The sample workflow runs without credentials.
+Use Node.js 24 and npm. To explore the workflow locally without a key, choose **Open sample** for the prewritten *Dead Air* example. FRAME keeps this separate from live results and shows an error if generation fails.
 
 ```sh
 git clone https://github.com/KumarManuSaraswat/frame-studio.git
@@ -42,7 +50,7 @@ Open [localhost:3000](http://localhost:3000). For live generation, copy [`.env.e
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 
-The Playwright tests use local Chrome by default. Set `BROWSER_CHANNEL=msedge` to use Edge. To verify live AI separately, configure the key, submit a new concept and check for three distinct titles, a description and relevant tags.
+The Playwright tests use local Chrome by default. Set `BROWSER_CHANNEL=msedge` to use Edge. The [recorded walkthrough](docs/walkthrough.md) also checks the live workflow by following the chosen copy from generation through Archive.
 
 ## Deploy on Vercel
 
