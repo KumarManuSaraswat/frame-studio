@@ -2,18 +2,18 @@
 
 **From first idea to final release.**
 
-[Open FRAME](https://frame-studio-delta.vercel.app) · [Try Gemini](https://frame-studio-delta.vercel.app/#idea-machine) · [Walkthrough (1:51, MP4)](https://raw.githubusercontent.com/KumarManuSaraswat/frame-studio/main/docs/FRAME-walkthrough.mp4) · [Chapter guide](docs/walkthrough.md) · [Mobile preview](docs/phone.jpg)
+[Open FRAME](https://frame-studio-delta.vercel.app) · [Try Gemini](https://frame-studio-delta.vercel.app/#idea-machine) · [Walkthrough (1:51, MP4)](https://cdn.jsdelivr.net/gh/KumarManuSaraswat/frame-studio@cec543e4c5bc0b2ee2c6fcdbba14141c5df7ea88/docs/FRAME-walkthrough.mp4) · [Chapter guide](docs/walkthrough.md) · [Mobile preview](docs/phone.jpg)
 
 FRAME helps film and music producers turn a rough concept into YouTube copy and carry it into a release plan without retyping it. **Gemini is live in the [Idea Machine](https://frame-studio-delta.vercel.app/#idea-machine).** Enter a concept and choose **Generate copy** to get three titles, a description and hashtags. The hosted app uses a server-side key, so visitors can try it without their own.
 
-## [Watch the walkthrough](https://raw.githubusercontent.com/KumarManuSaraswat/frame-studio/main/docs/FRAME-walkthrough.mp4)
+## [Watch the walkthrough](https://cdn.jsdelivr.net/gh/KumarManuSaraswat/frame-studio@cec543e4c5bc0b2ee2c6fcdbba14141c5df7ea88/docs/FRAME-walkthrough.mp4)
 
-Both projects use live Gemini responses from the deployed app. The recording includes on-screen captions and shortens the generation waits.
+Both projects use live Gemini responses from the deployed app. The [recording on GitHub](docs/FRAME-walkthrough.mp4) includes on-screen captions and shortens the generation waits.
 
 | Start | Project | What to watch for |
 | --- | --- | --- |
-| 0:00 | *The Borrowed Bell* · Desktop | Generate and edit a short film’s copy, save the idea, schedule the film and resolve a missing checklist item before publishing. |
-| 1:03 | *Midnight Ferry* · Mobile (390px) | Generate fresh copy for a song, choose a title, schedule the release, finish the checklist and reopen the published song in Archive. |
+| [0:00](https://cdn.jsdelivr.net/gh/KumarManuSaraswat/frame-studio@cec543e4c5bc0b2ee2c6fcdbba14141c5df7ea88/docs/FRAME-walkthrough.mp4#t=0) | *The Borrowed Bell* · Desktop | Generate and edit a short film’s copy, save the idea, schedule the film and resolve a missing checklist item before publishing. |
+| [1:03](https://cdn.jsdelivr.net/gh/KumarManuSaraswat/frame-studio@cec543e4c5bc0b2ee2c6fcdbba14141c5df7ea88/docs/FRAME-walkthrough.mp4#t=63) | *Midnight Ferry* · Mobile (390px) | Generate fresh copy for a song, choose a title, schedule the release, finish the checklist and reopen the published song in Archive. |
 
 ![FRAME studio overview with Afterlight and its preparation checklist](docs/overview.jpg)
 
