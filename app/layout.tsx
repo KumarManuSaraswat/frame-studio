@@ -1,8 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/newsreader/standard.css";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: "#f7f6f1",
+};
 
 export const metadata: Metadata = {
   title: "FRAME — From first idea to final release",

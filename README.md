@@ -2,7 +2,7 @@
 
 **From first idea to final release.**
 
-[Open FRAME](https://frame-studio-delta.vercel.app) · [Try Gemini](https://frame-studio-delta.vercel.app/#idea-machine) · [Walkthrough (1:51, MP4)](https://cdn.jsdelivr.net/gh/KumarManuSaraswat/frame-studio@cec543e4c5bc0b2ee2c6fcdbba14141c5df7ea88/docs/FRAME-walkthrough.mp4) · [Chapter guide](docs/walkthrough.md) · [Mobile preview](docs/phone.jpg)
+[Open FRAME](https://frame-studio-delta.vercel.app) · [Try Gemini](https://frame-studio-delta.vercel.app/#idea-machine) · [Walkthrough (1:51, MP4)](https://cdn.jsdelivr.net/gh/KumarManuSaraswat/frame-studio@cec543e4c5bc0b2ee2c6fcdbba14141c5df7ea88/docs/FRAME-walkthrough.mp4) · [Chapter guide](docs/walkthrough.md) · [Mobile preview](#mobile-preview)
 
 FRAME helps film and music producers turn a rough concept into YouTube copy and carry it into a release plan without retyping it. **Gemini is live in the [Idea Machine](https://frame-studio-delta.vercel.app/#idea-machine).** Enter a concept and choose **Generate copy** to get three titles, a description and hashtags. The hosted app uses a server-side key, so visitors can try it without their own.
 
@@ -26,6 +26,17 @@ Both projects use live Gemini responses from the deployed app. The [recording on
 
 ![The Idea Machine showing a short film brief alongside Gemini’s three titles, description and hashtags for The Borrowed Bell](docs/idea-machine.jpg)
 
+## Mobile preview
+
+Use the bottom tabs to move between views. In the Idea Machine, **View copy** jumps to a saved draft’s results. **Save idea** and **Create release** stay within reach as you read. In Releases and Archive, switch from covers to a compact list to compare dates and readiness.
+
+<p>
+  <a href="docs/phone.jpg"><img src="docs/phone.jpg" width="24%" alt="Studio overview with the next release and its task count"></a>
+  <a href="docs/phone-idea.jpg"><img src="docs/phone-idea.jpg" width="24%" alt="Idea Machine with a short film brief and tone choices"></a>
+  <a href="docs/phone-list.jpg"><img src="docs/phone-list.jpg" width="24%" alt="Compact list of upcoming releases with cover art and progress"></a>
+  <a href="docs/phone-editor.jpg"><img src="docs/phone-editor.jpg" width="24%" alt="Full-screen editor with the release schedule and checklist"></a>
+</p>
+
 ## Local development
 
 Use Node.js 24 and npm. To explore the workflow locally without a key, choose **Open sample** for the prewritten *Dead Air* example. FRAME keeps this separate from live results and shows an error if generation fails.
@@ -46,7 +57,7 @@ Open [localhost:3000](http://localhost:3000). For live generation, copy [`.env.e
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
 | `npm test` | Release rules and API tests with mocked provider responses |
-| `npm run test:e2e` | Chrome workflow checks at 360, 390, 768 and 1440 pixels |
+| `npm run test:e2e` | Chrome workflow checks from 320px to 1440px, including touch and landscape |
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 

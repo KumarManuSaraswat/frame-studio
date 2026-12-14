@@ -29,7 +29,11 @@ function Feature({ release, edit }: { release: Release; edit: Props["edit"] }) {
         <button className="btn" onClick={() => edit(r)}>View release <ArrowUpRight/></button>
       </div>
       <button className="feature-progress" onClick={() => edit(r)} aria-label="Review release readiness">
-        <span className="flex items-baseline justify-between">Release readiness <b>{readiness(r)}%</b></span>
+        <span className="readiness-line">
+          <span className="readiness-label">Release readiness</span>
+          <span className="task-count">{r.completed.length} of {tasks.length} tasks</span>
+          <b>{readiness(r)}%</b>
+        </span>
         <span className="segments">{tasks.map((task,index) => <i key={task} data-filled={index < r.completed.length}/>)}</span>
         <span className="progress-caption">{r.completed.length} of {tasks.length} tasks complete <ChevronRight/></span>
       </button>
@@ -88,7 +92,7 @@ export default function Overview({data, edit, openIdea}: Props) {
           <div className="section-title">
             <h2>Upcoming releases</h2><a href="#upcoming" className="text-link">View all <ArrowRight/></a>
           </div>
-          <div className="release-grid">
+          <div className="release-grid compact-releases">
             {upcoming.slice(0,3).map(r => <ReleaseCard key={r.id} edit={edit} release={r} compact/>)}
           </div>
           {!upcoming.length && <div className="empty"><p>No other releases planned.</p><a href="#releases" className="btn btn-secondary">Manage releases</a></div>}

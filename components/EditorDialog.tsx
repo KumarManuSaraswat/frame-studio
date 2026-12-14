@@ -27,7 +27,10 @@ export function EditorDialog({ titleId, drawer, onClose, children }: {
   useLayoutEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
-    dialog.querySelector<HTMLElement>("[data-initial-focus]")?.focus({ preventScroll: true });
+    // Opening the editor on a phone should leave room to see the whole release.
+    if (!window.matchMedia("(pointer: coarse)").matches) {
+      dialog.querySelector<HTMLElement>("[data-initial-focus]")?.focus({ preventScroll: true });
+    }
     return () => dialog.close();
   }, []);
 

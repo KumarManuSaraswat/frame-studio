@@ -86,8 +86,8 @@ export default function CopyEditor({idea, saved, update, notify, save}: Props) {
         <button aria-label="Add hashtag" type="button" disabled={!input.trim()} onClick={add}><Plus/></button>
       </span>
     </div>
-    {error && <p role="alert" className="error-text">{error}</p>}
     <div className="copy-actions">
+      {error && <p role="alert" className="error-text">{error}</p>}
       <button className="btn btn-secondary" type="button" disabled={saved && !input} onClick={() => submit(false)}>
         {saved && !input ? <><Check/>Saved</> : <><Bookmark/>Save idea</>}
       </button>

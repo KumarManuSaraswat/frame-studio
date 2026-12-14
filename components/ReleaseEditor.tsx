@@ -41,7 +41,9 @@ export default function ReleaseEditor({ release, isNew, onClose, onSave, onDelet
   function reviewTasks() {
     dismiss();
     requestAnimationFrame(() => {
-      document.getElementById("readiness-heading")?.focus();
+      const checklist = document.getElementById("readiness-heading");
+      checklist?.focus({ preventScroll: true });
+      checklist?.scrollIntoView({ block: "start" });
     });
   }
   function close() {

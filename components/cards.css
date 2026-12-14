@@ -19,12 +19,40 @@
 .card-progress { display: flex; align-items: center; gap: 12px; margin-top: 13px; font: 500 12px/1 var(--mono); color: #56554f; }
 .card-progress>span:first-child { flex: 1; height: 4px; border-radius: 4px; background: #e2dfd7; overflow: hidden; }
 .card-progress>span:first-child span { display: block; background: #4d4d46; border-radius: inherit; height: 100%; }
-.release-card:hover .release-image img { transform: scale(1.035); }
-.release-card:hover strong { color: var(--red); }
+@media (hover: hover) {
+  .release-card:hover .release-image img { transform: scale(1.035); }
+  .release-card:hover strong { color: var(--red); }
+}
+.release-card:active { transform: scale(.987); }
 @media(max-width: 850px) {
   .release-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 18px; }
 }
 @media(max-width: 580px) {
   .release-grid { grid-template-columns: minmax(0,1fr); }
   .card-info { padding-top: 11px; }
+  .card-info strong { font-size: 20px; }
+  .card-meta { font-size: 14px; }
+  .status-badge { font-size: 12px; }
+  .release-grid:not(.compact-releases) .card-info { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .card-info strong, .card-progress { grid-column: 1 / -1; }
+  .card-time { font-size: 13px; }
+}
+@media(max-width: 700px) {
+  .release-grid.compact-releases { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .compact-releases .release-card { display: grid; grid-template-columns: clamp(112px,37%,150px) minmax(0,1fr); gap: 15px; align-items: center; }
+  .compact-releases .release-card .release-image { aspect-ratio: 1.32; }
+  .compact-releases .release-image .status-badge { bottom: 6px; left: 6px; top: auto; font-size: 11px; padding: 4px 7px; gap: 5px; }
+  .compact-releases .card-info { padding: 0; }
+  .compact-releases .card-info strong { font-size: 18px; }
+  .compact-releases .card-info .card-meta { margin-top: 4px; font-size: 13px; }
+  .compact-releases .card-progress { margin-top: 10px; }
+  .compact-releases .card-time { margin-top: 1px; }
+}
+@media(max-width: 380px) {
+  .compact-releases .release-card { gap: 12px; }
+  .compact-releases .card-info .card-meta { font-size: 12px; gap: 4px; }
+  .compact-releases .release-image .status-badge { bottom: 4px; left: 4px; }
+}
+@media(max-width: 350px) {
+  .compact-releases .card-meta svg { display: none; }
 }

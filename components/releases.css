@@ -7,7 +7,9 @@
 .release-tools svg:last-child { right: 10px; }
 .release-tools select { appearance: none; padding-right: 32px; }
 .release-search input,.release-filter:last-child select { padding-left: 37px; }
-.filters-button { display: none; }
+.filters-button, .view-toggle { display: none; }
+.filters-button span { border-radius: 50%; background: var(--ink); color: #fff; min-width: 20px; line-height: 20px; font-size: 12px; }
+.filters-button[aria-expanded="true"] { border-color: var(--ink); }
 .filter-summary { display: flex; min-height: 40px; align-items: center; gap: 18px; margin: -14px 0 16px; color: var(--muted); font-size: 14px; }
 .filter-summary .text-link { color: var(--red); }
 @media(max-width: 1060px) {
@@ -18,11 +20,24 @@
 }
 @media(max-width: 800px) {
  .release-filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
- .release-tools select { font-size: 14px; padding-left: 10px; padding-right: 24px; }
+ .release-filters .release-filter select { font-size: 16px; padding-left: 10px; padding-right: 29px; }
  .release-filter:last-child svg:first-child { display: none; }
+ .release-filters .release-filter:last-child:nth-child(3) { grid-column: 1 / -1; }
 }
-@media(max-width: 480px) {
- .release-tools { margin-bottom: 22px; }
- .release-tools select { font-size: 13px; }
- .filters-button { font-size: 13px; }
+@media(max-width: 700px) {
+ .release-tools { margin-bottom: 20px; gap: 8px; }
+ .release-tools .view-toggle { display: inline-flex; width: 46px; padding: 0; }
+ .view-toggle svg { width: 19px; height: 19px; }
+ .filters-button { padding: 8px 12px; gap: 7px; }
+ .release-search input { padding-right: 6px; }
+ .filter-summary { justify-content: space-between; gap: 8px; margin: -8px 0 10px; }
+ .filter-summary .text-link { font-size: 13px; }
+ .release-filters { gap: 8px; }
+}
+@media(max-width: 370px) {
+ .filters-button svg { display: none; }
+ .release-search input { padding-left: 30px; }
+ .release-search svg:first-child { left: 9px; }
+ .release-filter svg:last-child { right: 6px; }
+ .release-filters .release-filter select { padding-left: 8px; padding-right: 23px; }
 }

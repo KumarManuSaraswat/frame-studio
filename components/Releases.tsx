@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDownWideNarrow, ChevronDown, Plus, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowDownWideNarrow, ChevronDown, LayoutGrid, List, Plus, Search, SlidersHorizontal } from "lucide-react";
 import { byDate, daysUntil, effectiveDate, isUpcoming } from "@/lib/releases";
 import { CONTENT_TYPES, STATUSES, type Release } from "@/lib/types";
 import ReleaseCard from "./ReleaseCard";
@@ -13,7 +13,7 @@ function Filter({value, options, label, change}: {value: string; options: readon
   return <label className="release-filter">
     {label === "Sort by" && <ArrowDownWideNarrow/>}
     <select className="field" value={value} onChange={e => change(e.target.value)} aria-label={label}>
-      {options.map(opt => <option key={opt}>{opt}</option>)}
+      {options.map(opt => <option key={opt} value={opt}>{opt === "Recently updated" ? "Last updated" : opt}</option>)}
     </select>
     <ChevronDown/>
   </label>;
@@ -28,6 +28,7 @@ export default function Releases({archive, upcoming, releases, edit}: Props) {
   const [date, setDate] = useState(dates[0]);
   const [sort, setSort] = useState(archive ? sortOptions[1] : upcoming ? sortOptions[0] : sortOptions[2]);
   const [expanded, setExpanded] = useState(false);
+  const [list, setList] = useState(false);
   const applied = [status !== "All statuses" && !archive, type !== "All types", date !== dates[0]].filter(Boolean).length;
 
   function clear() {
@@ -62,10 +63,13 @@ export default function Releases({archive, upcoming, releases, edit}: Props) {
     <div className="release-tools">
       <label className="release-search">
         <Search/>
-        <input type="search" className="field" aria-label="Search releases" placeholder="Search releases…" value={search} onChange={e => setSearch(e.target.value)} />
+        <input type="search" className="field" aria-label="Search releases" placeholder="Search titles" value={search} onChange={e => setSearch(e.target.value)} />
       </label>
       <button className="btn btn-secondary filters-button" aria-controls="release-filters" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-        <SlidersHorizontal/> Filters {applied || ""}
+        <SlidersHorizontal/> Filters {applied > 0 && <span>{applied}</span>}
+      </button>
+      <button className="btn btn-secondary view-toggle" aria-label={list ? "Show gallery" : "Show compact list"} onClick={() => setList(!list)}>
+        {list ? <LayoutGrid/> : <List/>}
       </button>
       <div id="release-filters" className="release-filters" data-open={expanded}>
         {!archive && <Filter label="Status" value={status} options={["All statuses", "Upcoming", ...STATUSES]} change={setStatus}/>}
@@ -78,7 +82,7 @@ export default function Releases({archive, upcoming, releases, edit}: Props) {
       {matches.length} {matches.length === 1 ? "release" : "releases"} {status !== "All statuses" && " · " + status}
       <button className="text-link" onClick={clear}>Clear filters</button>
     </div>}
-    {matches.length ? <div className="release-grid">
+    {matches.length ? <div className={list ? "release-grid compact-releases" : "release-grid"}>
       {matches.map(r => <ReleaseCard key={r.id} edit={edit} release={r}/>)}
     </div> : <div className="empty">
       <h2>{(applied || search) ? "No matching releases" : archive ? "Nothing published yet" : "Your first release starts here"}</h2>

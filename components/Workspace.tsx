@@ -124,7 +124,13 @@ export default function Workspace() {
             FRAME
           </a>
           <nav aria-label="Workspace" className="navigation">
-            {nav.map(([id,label,Icon]) => <a href={"#" + id} key={id} aria-current={active === id ? "page" : undefined}>
+            {nav.map(([id,label,Icon]) => <a href={"#" + id} key={id} aria-current={active === id ? "page" : undefined}
+              onClick={event => {
+                if (view !== id || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                window.scrollTo(0, 0);
+                main.current?.focus({ preventScroll: true });
+              }}>
               <Icon aria-hidden="true"/>{label}
             </a>)}
           </nav>

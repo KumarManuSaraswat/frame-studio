@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUpRight, Bookmark, Check, LoaderCircle, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Bookmark, Check, LoaderCircle, RefreshCw, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { CONTENT_TYPES, TONES, type Brief, type Idea, type Metadata } from "@/lib/types";
 import { EXAMPLE, SAMPLE } from "@/lib/seed";
@@ -37,13 +37,15 @@ export default function IdeaMachine({initial, notify, onSave, onCreate}: Machine
     setInvalid("");
   }
 
+  function focusCopy() {
+    result.current?.focus({preventScroll: true});
+    if (window.innerWidth < 901) result.current?.scrollIntoView({block:"start"});
+  }
+
   function showCopy(input: Brief, copy: Metadata, source: Idea["source"]) {
     setIdea({ ...input, ...copy, selected: 0, id: crypto.randomUUID(), updatedAt: new Date().toISOString(), source });
     setSaved(false);
-    requestAnimationFrame(() => {
-      result.current?.focus({preventScroll: true});
-      if (window.innerWidth < 901) result.current?.scrollIntoView({block:"start"});
-    });
+    requestAnimationFrame(focusCopy);
   }
 
   function sample() {
@@ -95,10 +97,11 @@ export default function IdeaMachine({initial, notify, onSave, onCreate}: Machine
         <fieldset className="brief" disabled={busy}>
           <div className="machine-head">
             <h2>Creative brief</h2>
+            {idea && <button className="text-link view-copy" type="button" onClick={focusCopy}>View copy <ArrowDown/></button>}
             <button className="text-link" type="button" onClick={() => {update(EXAMPLE); concept.current?.focus();}}>Try example <ArrowRight/></button>
           </div>
           <div className="concept-box">
-            <label htmlFor="concept" className="label">Creative concept</label>
+            <label htmlFor="concept" className="label max-[701px]:sr-only">Creative concept</label>
             <textarea id="concept" ref={concept} className="field" rows={3} placeholder="What’s your story, sound or starting point?"
               value={brief.concept} maxLength={1500} aria-invalid={!!invalid}
               aria-describedby={invalid ? "concept-error" : undefined}

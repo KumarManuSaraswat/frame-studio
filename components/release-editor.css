@@ -234,28 +234,64 @@ body:has(.editor-dialog[open]) { overflow: hidden; }
   .editor-track span { transition: width .2s ease; }
   @keyframes editor-enter { from { transform: translateX(25%); opacity: .5; } }
 }
-@media (max-width: 565px) {
-  .editor-form { --gutter: 18px; }
+@media (max-width: 700px), (pointer: coarse) {
+  .editor-form { --gutter: max(18px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .editor-dialog .field { font-size: 16px; }
+  .editor-dialog .icon-btn { width: 44px; height: 44px; }
+  .editor-title-content textarea, .editor-tasks label, .editor-actions .btn,
+  .editor-copy, .editor-chips button, .editor-cover .btn { min-height: 44px; }
+  .editor-tasks { column-gap: 10px; }
+  .editor-tasks label { gap: 8px; line-height: 1.3; }
+  .editor-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .editor-chips button { justify-content: center; gap: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+  .editor-popup { max-height: calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom))); }
+}
+@media (max-width: 620px) {
+  .editor-form > header { padding-block: max(7px, env(safe-area-inset-top)) 7px; }
+  .editor-body { padding-block: 16px 24px; }
+  .editor-form > footer { padding-block: 10px max(10px, env(safe-area-inset-bottom)); }
+  .editor-actions { gap: 8px; }
+  .editor-actions .btn { padding-inline: 12px; }
+  .editor-actions .editor-delete { margin-right: 10px; }
+  .editor-form .btn-secondary { flex: 1; }
+  .editor-form .btn-primary { flex: 1.65; }
   .editor-cover .btn { left: 12px; right: auto; }
+  .editor-title { margin-block: 16px; }
+  .editor-title-content { font-size: 30px; margin-top: 4px; }
+  .editor-title-content::after, .editor-title-content textarea { padding-block: 2px 5px; }
+  .editor-section { margin-top: 20px; padding-top: 20px; }
+  .editor-track { margin-bottom: 6px; }
+  .editor-dialog h3 { font-size: 22px; }
+  .editor-heading + .editor-hint { margin-top: 0; }
+  .editor-popup { padding: 18px; }
+  .editor-popup .editor-actions .btn { flex: 1; }
+  .editor-popup > .btn { width: 100%; }
+}
+@media (max-width: 565px) {
   .editor-schedule { grid-template-columns: 1fr 1.1fr; gap: 12px 9px; }
   .editor-schedule label:nth-child(3):last-child { grid-column: 1 / -1; }
   .editor-schedule .editor-hint { margin-top: 0; }
-  .editor-dialog .field { font-size: 16px; }
   .editor-select .field { padding-right: 19px; padding-left: 8px; }
   .editor-select svg { right: 5px; }
   .editor-select[data-status] .field { padding-left: 21px; }
   .editor-select[data-status]::before { left: 7px; }
-  .editor-schedule input[type="date"] { padding-inline: 6px; }
-  .editor-title-content { font-size: 30px; }
-  .editor-tasks, .editor-context { grid-template-columns: 1fr; }
-  .editor-tasks label, .editor-actions .btn, .editor-copy, .editor-chips button, .editor-cover .btn { min-height: 44px; }
-  .editor-popup { padding: 20px; }
-  .editor-actions { gap: 8px; }
-  .editor-actions .btn { padding-inline: 12px; }
-  .editor-dialog h3 { font-size: 21px; }
+  .editor-schedule input[type="date"] { padding-inline: 7px; text-align: left; }
+  .editor-schedule input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+  .editor-context { grid-template-columns: 1fr; }
+}
+@media (max-width: 385px) {
+  .editor-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .editor-popup .editor-actions .btn { padding-inline: 6px; }
 }
 @media (max-width: 350px) {
-  .editor-schedule { grid-template-columns: minmax(0, 1fr); }
+  .editor-schedule, .editor-tasks { grid-template-columns: minmax(0, 1fr); }
   .editor-schedule .editor-hint { grid-column: auto; }
   .editor-heading { flex-wrap: wrap; }
+}
+@media (max-height: 480px) {
+  .editor-form > header { padding-block: max(3px, env(safe-area-inset-top)) 3px; }
+  .editor-form > footer { padding-block: 4px max(4px, env(safe-area-inset-bottom)); }
+  .editor-body { padding-block: 10px 18px; scroll-padding-block: 10px; }
+  .editor-cover { height: 88px; }
+  .editor-cover img[src*="afterlight"] { object-position: 66% 42%; }
 }
