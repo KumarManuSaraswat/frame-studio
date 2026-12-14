@@ -1,0 +1,63 @@
+# FRAME
+
+**From first idea to final release.**
+
+[Open FRAME](https://frame-studio-delta.vercel.app) · [Idea Machine](https://frame-studio-delta.vercel.app/#idea-machine) · [86-second demo](https://github.com/KumarManuSaraswat/frame-studio/raw/refs/heads/main/docs/FRAME-walkthrough.mp4) · [Mobile preview](docs/phone.jpg) · [Walkthrough script](docs/walkthrough.md)
+
+FRAME is a local-first workspace for film and music releases. A producer can turn a rough concept into YouTube copy, choose a title and carry that work into a release without retyping it. Built for a UI/UX-focused creative development internship challenge, extending the Idea Machine brief with release tracking.
+
+![FRAME studio overview with Afterlight and its preparation checklist](docs/overview.jpg)
+
+## Try the workflow
+
+1. Open **Idea Machine**. Enter a brief or choose **Try example**. Select a content type and up to three tones. **Generate copy** sends the brief to Gemini.
+2. Without a key, choose **Open sample**. The labeled *Dead Air* example is prewritten. A failed API request never generates substitute results.
+3. Choose and edit one of three titles, revise the description, add or remove hashtags and copy individual sections or the full set. **Save idea** keeps the alternatives for later.
+4. **Create release** transfers the selected copy, content type, concept, tone and genre. Choose a cover, date and platforms. Check off tasks and save. **Releases → New release** also works without an idea.
+5. Search and filter by status, date or type. Mark a release **Published** to move it into **Archive**. This records a date in FRAME and never posts to another platform.
+
+![Editable sample in the Idea Machine](docs/idea-machine.jpg)
+
+## Local development
+
+Use Node.js 24 and npm. The sample workflow runs without credentials.
+
+```sh
+git clone https://github.com/KumarManuSaraswat/frame-studio.git
+cd frame-studio
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). For live generation, copy [`.env.example`](.env.example) to `.env.local`, set `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey), then restart the server. The optional `GEMINI_MODEL` defaults to [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite). Keep these variables server-side.
+
+`POST /api/generate` validates the brief, requests structured JSON and checks the three distinct titles, description and hashtags before returning them. Only the brief is sent to Gemini. The server limits request size and duration and returns actionable errors. Its burst limit is local to each server instance. Configure provider quotas before exposing a key on a public deployment.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Release rules and API tests with mocked provider responses |
+| `npm run test:e2e` | Chrome workflow checks at 360, 390, 768 and 1440 pixels |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+
+The Playwright tests use local Chrome by default. Set `BROWSER_CHANNEL=msedge` to use Edge. To verify live AI separately, configure the key, submit a new concept and check for three distinct titles, a description and relevant tags.
+
+## Deploy on Vercel
+
+Import the repository as a Next.js project and keep the default build settings. Add `GEMINI_API_KEY` in the project’s [environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables) for Production, then deploy. Redeploy after changing the key. A linked checkout can also deploy with `npx vercel --prod`. The API route needs a server runtime.
+
+## Design and implementation
+
+The first design decision was to keep the creative brief attached to the release. The second was to separate **status** from **readiness**. A film can be scheduled while credits are still missing. Four of six tasks gives 67% readiness. Marking unfinished work Ready or Published lists the exact gaps and offers a choice to review or proceed.
+
+Next.js App Router, React, TypeScript, Tailwind CSS, custom CSS and Lucide power the interface. Newsreader anchors editorial headings, Geist handles controls and Geist Mono marks dates. The warm canvas keeps attention on the artwork. On phones the brief and results stack, navigation moves to the bottom and the editor fills the screen.
+
+Development used Codex for implementation and review, Imagegen for [seven original covers](docs/artwork.md), and Playwright for interaction tests and screenshots. The shared model and browser store came first, followed by generation, the release handoff and responsive testing.
+
+## Limits and next steps
+
+- Seven fictional releases and three example ideas are seeded relative to the first visit. Versioned localStorage keeps saved changes in this browser and origin. Clearing site data removes them. There is no account, cloud backup or device sync.
+- Uploaded artwork is compressed in the browser and counts toward its storage quota. The editor warns if a save fails.
+- A future version could add portable project backups and shared review links.

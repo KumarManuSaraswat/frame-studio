@@ -1,0 +1,10 @@
+.qa/
+.env*
+AGENTS.md
+docs/
+tests/
+playwright.config.ts
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log

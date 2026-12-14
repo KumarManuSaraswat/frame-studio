@@ -1,0 +1,28 @@
+.release-tools, .release-filters { display: flex; gap: 10px; }
+.release-tools { margin-bottom: 28px; }
+.release-tools label { position: relative; display: flex; align-items: center; }
+.release-search { flex: 1; min-width: 0; }
+.release-tools svg:not(button svg) { position: absolute; color: var(--muted); width: 16px; height: 16px; pointer-events: none; }
+.release-tools svg:first-child { left: 13px; }
+.release-tools svg:last-child { right: 10px; }
+.release-tools select { appearance: none; padding-right: 32px; }
+.release-search input,.release-filter:last-child select { padding-left: 37px; }
+.filters-button { display: none; }
+.filter-summary { display: flex; min-height: 40px; align-items: center; gap: 18px; margin: -14px 0 16px; color: var(--muted); font-size: 14px; }
+.filter-summary .text-link { color: var(--red); }
+@media(max-width: 1060px) {
+ .release-tools { flex-wrap: wrap; }
+ .filters-button { display: flex; }
+ .release-filters { display: none; width: 100%; grid-template-columns: repeat(4, minmax(0,1fr)); }
+ .release-filters[data-open="true"] { display: grid; }
+}
+@media(max-width: 800px) {
+ .release-filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
+ .release-tools select { font-size: 14px; padding-left: 10px; padding-right: 24px; }
+ .release-filter:last-child svg:first-child { display: none; }
+}
+@media(max-width: 480px) {
+ .release-tools { margin-bottom: 22px; }
+ .release-tools select { font-size: 13px; }
+ .filters-button { font-size: 13px; }
+}
